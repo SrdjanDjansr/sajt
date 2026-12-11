@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="en">
 
     <head>
         <meta charset="utf-8">
-        <title>Kontakt — Slavija Physio Novi Sad</title>
+        <title>Kontaktiraj - Slavija Physio</title>
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="kontakt Slavija Physio, zakazivanje pregleda Novi Sad, Sajkaska 44, fizioterapeut telefon" name="keywords">
-        <meta content="Kontaktirajte Slavija Physio u Novom Sadu (Šajkaška 44) radi zakazivanja pregleda, oporavka i konsultacija." name="description">
-        <link rel="icon" type="image/png" href="img/Slavija%20Physio.png">
+        <meta content="" name="keywords">
+        <meta content="Slavija Physio - kontakt, lokacija Sajkaska 44, Novi Sad i zakazivanje pregleda" name="description">
 
         <!-- Google Web Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +37,7 @@
                 --bs-primary: #15b9d9;
             }
 
+            /* ===== FONT & ZABRANA POMERANJA LEVO-DESNO ===== */
             html,
             body {
                 font-family: 'Inter', sans-serif;
@@ -47,8 +47,8 @@
                 background: #f8fbfd;
             }
             .container-fluid,
-            .page-hero-shell,
-            .page-stage {
+            .contact-hero-shell,
+            .contact-stage {
                 max-width: 100%;
                 overflow-x: clip;
             }
@@ -82,6 +82,16 @@
             .btn-primary:focus {
                 background-color: var(--slavija-teal-dark) !important;
                 border-color: var(--slavija-teal-dark) !important;
+                color: #ffffff !important;
+            }
+            .btn-outline-primary {
+                color: var(--slavija-teal-dark) !important;
+                border-color: var(--slavija-teal) !important;
+            }
+            .btn-outline-primary:hover,
+            .btn-outline-primary:focus {
+                background-color: var(--slavija-teal) !important;
+                border-color: var(--slavija-teal) !important;
                 color: #ffffff !important;
             }
 
@@ -192,17 +202,24 @@
                 border-radius: 12px !important;
                 padding: 0.45rem 0.7rem !important;
                 color: var(--slavija-navy) !important;
+                transition: background-color 0.2s ease, border-color 0.2s ease;
+            }
+            .navbar-toggler:hover,
+            .navbar-toggler:focus {
+                background-color: rgba(21, 185, 217, 0.1) !important;
+                border-color: var(--slavija-teal) !important;
+                box-shadow: none !important;
             }
 
-            /* ===== GORNJI BANER ===== */
-            .page-hero-shell {
+            /* ===== GORNJI MEDICINSKI BANER ZA KONTAKT ===== */
+            .contact-hero-shell {
                 position: relative;
                 width: 100%;
                 margin-top: 14px;
                 padding: 20px 22px 12px;
                 background: #f4f9fc;
             }
-            .page-medical-frame {
+            .contact-medical-frame {
                 position: relative;
                 border: 2px solid rgba(21, 185, 217, 0.45);
                 border-radius: 24px;
@@ -210,9 +227,9 @@
                 background: #ffffff;
                 box-shadow: 0 14px 36px rgba(11, 42, 74, 0.08);
             }
-            .page-medical-frame::before,
-            .page-medical-frame::after {
-                content: "\f0fa";
+            .contact-medical-frame::before,
+            .contact-medical-frame::after {
+                content: "\f095";
                 font-family: "Font Awesome 5 Free";
                 font-weight: 900;
                 position: absolute;
@@ -226,44 +243,42 @@
                 align-items: center;
                 justify-content: center;
                 font-size: 0.9rem;
+                line-height: 1;
                 z-index: 4;
                 box-shadow: 0 4px 12px rgba(11, 42, 74, 0.12);
             }
-            .page-medical-frame::before {
+            .contact-medical-frame::before {
                 top: -18px;
                 left: 24px;
             }
-            .page-medical-frame::after {
-                content: "\f21e";
+            .contact-medical-frame::after {
+                content: "\f3c5";
                 bottom: -18px;
                 right: 24px;
             }
-            .page-stage {
+            .contact-stage {
                 position: relative;
                 border-radius: 18px;
                 padding: 2.3rem 1.5rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
                 text-align: center;
                 background:
                     radial-gradient(circle at 15% 20%, rgba(21, 185, 217, 0.16), transparent 45%),
                     radial-gradient(circle at 85% 80%, rgba(11, 42, 74, 0.1), transparent 45%),
                     linear-gradient(135deg, #ffffff 0%, #eef8fc 55%, #e1f3fb 100%);
             }
-            .page-hero-stack {
+            .contact-stage::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: radial-gradient(rgba(21, 185, 217, 0.2) 1.25px, transparent 1.25px);
+                background-size: 24px 24px;
+                mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.7), transparent 85%);
+                -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.7), transparent 85%);
+                pointer-events: none;
+            }
+            .contact-tag-pill {
                 position: relative;
                 z-index: 1;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 0.9rem;
-                max-width: 600px;
-                width: 100%;
-                margin: 0 auto;
-            }
-            .page-tag-pill {
                 display: inline-flex;
                 align-items: center;
                 gap: 0.5rem;
@@ -277,79 +292,206 @@
                 text-transform: uppercase;
                 padding: 0.42rem 1rem;
                 border-radius: 999px;
-                margin-bottom: 0;
+                margin-bottom: 0.95rem;
+                box-shadow: 0 6px 18px rgba(11, 42, 74, 0.06);
             }
-            .page-tag-dot {
+            .contact-tag-dot {
                 width: 8px;
                 height: 8px;
+                min-width: 8px;
                 border-radius: 50%;
                 background: var(--slavija-teal);
+                animation: dotPulse 1.8s ease-in-out infinite;
             }
-            .about-logo-wrap {
+            @keyframes dotPulse {
+                0%, 100% { transform: scale(1); opacity: 1; }
+                50%      { transform: scale(1.4); opacity: 0.6; }
+            }
+            .contact-stage-title {
+                position: relative;
+                z-index: 1;
+                color: var(--slavija-navy);
+                font-weight: 700;
+                font-size: 2.2rem;
+                margin-bottom: 0.7rem;
+            }
+            .contact-logo-wrap {
                 position: relative;
                 z-index: 1;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                background: rgba(255, 255, 255, 0.96);
+                background: rgba(255, 255, 255, 0.92);
                 border: 1.5px solid rgba(21, 185, 217, 0.28);
-                border-radius: 18px;
-                padding: 0.55rem 1.2rem;
-                margin-bottom: 0;
-                box-shadow: 0 8px 20px rgba(11, 42, 74, 0.06);
+                border-radius: 20px;
+                padding: 0.65rem 1.4rem;
+                margin-bottom: 0.95rem;
+                box-shadow: 0 10px 24px rgba(11, 42, 74, 0.07);
             }
-            .about-title-logo {
-                max-height: 54px;
-                max-width: 195px;
+            .contact-title-logo {
+                max-height: 70px;
                 width: auto;
-                height: auto;
                 object-fit: contain;
                 display: block;
             }
-            .page-hero-lead {
+            .contact-stage-sub {
+                position: relative;
+                z-index: 1;
                 color: var(--slavija-text);
-                max-width: 560px;
+                max-width: 590px;
                 margin: 0 auto;
-                line-height: 1.6;
+                font-size: 0.98rem;
             }
 
-            /* ===== KONTAKT SEKCIJA ===== */
-            .contact-section-shell {
-                background: linear-gradient(180deg, #f4f9fc 0%, #ffffff 100%);
-                border: 2px solid rgba(21, 185, 217, 0.24);
+            /* ===== GLAVNA SEKCIJA KONTAKTA ===== */
+            .contact-main-shell {
+                background: linear-gradient(180deg, #ffffff 0%, #f4f9fc 100%);
                 border-radius: 28px;
-                padding: 2.4rem 1.75rem;
-                box-shadow: 0 14px 36px rgba(11, 42, 74, 0.06);
+                border: 2px solid rgba(21, 185, 217, 0.22);
+                padding: 2.5rem 2rem;
+                box-shadow: 0 16px 38px rgba(11, 42, 74, 0.06);
             }
+
             .contact-info-card {
-                background: #ffffff;
-                border: 1.5px solid rgba(21, 185, 217, 0.24);
-                border-radius: 22px;
-                padding: 1.5rem;
+                position: relative;
                 height: 100%;
-                box-shadow: 0 10px 24px rgba(11, 42, 74, 0.04);
+                background: linear-gradient(160deg, #ffffff 0%, #f1faff 100%);
+                border: 2px solid rgba(21, 185, 217, 0.25);
+                border-radius: 24px;
+                padding: 1.85rem 1.4rem;
+                text-align: center;
+                box-shadow: 0 12px 28px rgba(11, 42, 74, 0.06);
+                transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
             }
-            .contact-icon-box {
-                width: 52px;
-                height: 52px;
-                border-radius: 16px;
-                background: rgba(21, 185, 217, 0.14);
+            .contact-info-card:hover {
+                transform: translateY(-6px);
+                border-color: rgba(21, 185, 217, 0.65);
+                box-shadow: 0 18px 36px rgba(11, 42, 74, 0.11);
+            }
+            .contact-icon-badge {
+                width: 74px;
+                height: 74px;
+                margin: 0 auto 1.15rem;
+                border-radius: 22px;
+                background: linear-gradient(135deg, rgba(21, 185, 217, 0.16), rgba(11, 42, 74, 0.08));
+                border: 1.5px solid rgba(21, 185, 217, 0.34);
                 color: var(--slavija-teal-dark);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+                transition: transform 0.28s ease, background 0.28s ease, color 0.28s ease;
+            }
+            .contact-info-card:hover .contact-icon-badge {
+                transform: scale(1.07) rotate(-3deg);
+                background: linear-gradient(135deg, var(--slavija-teal), var(--slavija-navy));
+                color: #ffffff;
+            }
+            .contact-card-title {
+                color: var(--slavija-navy);
+                font-weight: 700;
+                font-size: 1.12rem;
+                margin-bottom: 0.45rem;
+            }
+            .contact-card-value {
+                color: var(--slavija-text);
+                font-size: 0.96rem;
+                font-weight: 500;
+                margin-bottom: 0.85rem;
+            }
+            .contact-mini-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.78rem;
+                font-weight: 600;
+                color: var(--slavija-navy);
+                background: #ffffff;
+                border: 1.5px solid rgba(21, 185, 217, 0.35);
+                border-radius: 999px;
+                padding: 0.35rem 0.85rem;
+                text-decoration: none;
+                cursor: pointer;
+                transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+            }
+            .contact-mini-btn:hover {
+                background: var(--slavija-teal);
+                border-color: var(--slavija-teal);
+                color: #ffffff;
+                transform: translateY(-1px);
+            }
+
+            /* Mapa i drustvene mreze */
+            .contact-map-panel {
+                background: #ffffff;
+                border: 2px solid rgba(21, 185, 217, 0.28);
+                border-radius: 24px;
+                padding: 1.35rem;
+                box-shadow: 0 14px 32px rgba(11, 42, 74, 0.06);
+            }
+            .contact-map-frame {
+                border-radius: 18px;
+                overflow: hidden;
+                border: 1.5px solid rgba(21, 185, 217, 0.22);
+                background: #eef8fc;
+            }
+            .contact-map-frame iframe {
+                display: block;
+                width: 100%;
+                height: 380px;
+                border: 0;
+            }
+            .contact-social-pill {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background: #ffffff;
+                border: 1.5px solid rgba(21, 185, 217, 0.38);
+                color: var(--slavija-navy);
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 1.25rem;
-                margin-bottom: 0.95rem;
+                font-size: 1rem;
+                text-decoration: none;
+                box-shadow: 0 6px 16px rgba(11, 42, 74, 0.06);
+                transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
             }
-            .contact-form-box .form-control {
-                border-radius: 14px;
-                border: 1.5px solid rgba(11, 42, 74, 0.14);
-                padding: 0.75rem 1rem;
-                font-size: 0.92rem;
-            }
-            .contact-form-box .form-control:focus {
+            .contact-social-pill:hover {
+                transform: translateY(-3px) scale(1.06);
+                background: var(--slavija-teal);
                 border-color: var(--slavija-teal);
-                box-shadow: 0 0 0 0.2rem rgba(21, 185, 217, 0.16);
+                color: #ffffff;
+            }
+
+            /* Gladak hover dugmeta */
+            .hero-btn-wrap {
+                display: inline-block;
+            }
+            .hero-btn-wrap .btn {
+                position: relative;
+                overflow: hidden;
+                transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), box-shadow 0.28s ease !important;
+                box-shadow: 0 10px 24px rgba(21, 185, 217, 0.32);
+            }
+            .hero-btn-wrap .btn:hover {
+                transform: translateY(-4px) scale(1.04) !important;
+                box-shadow: 0 16px 32px rgba(21, 185, 217, 0.45) !important;
+            }
+            .hero-btn-wrap .btn::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -75%;
+                width: 50%;
+                height: 100%;
+                background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+                transform: skewX(-20deg);
+                animation: btnShine 3.5s ease-in-out 1.5s infinite;
+            }
+            @keyframes btnShine {
+                0%        { left: -75%; }
+                40%, 100% { left: 130%; }
             }
 
             /* ===== OBLACIC ZA ZAKAZIVANJE ===== */
@@ -399,6 +541,11 @@
                 font-size: 1.25rem;
                 line-height: 1;
                 cursor: pointer;
+                transition: background 0.2s ease, transform 0.2s ease;
+            }
+            .zakazi-close:hover {
+                background: #e2e8f0;
+                transform: rotate(90deg);
             }
             .zakazi-icon {
                 width: 64px;
@@ -420,49 +567,26 @@
                 color: var(--slavija-navy);
                 text-decoration: none;
                 margin: 0.4rem 0 1.2rem;
+                transition: color 0.2s ease;
             }
-
-            /* ===== VRATI NA VRH DUGME ===== */
-            .btn-vrati-gore {
-                position: fixed !important;
-                right: 24px !important;
-                bottom: 24px !important;
-                z-index: 9990 !important;
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease !important;
-            }
-            .btn-vrati-gore.show {
-                opacity: 1;
-                pointer-events: auto;
-            }
-            .btn-vrati-gore:hover {
-                transform: translateY(-3px);
+            .zakazi-phone-link:hover {
+                color: var(--slavija-teal-dark);
             }
 
             /* ===== TELEFONI ===== */
             @media (max-width: 991.98px) {
-                .navbar {
-                    backdrop-filter: none !important;
-                    -webkit-backdrop-filter: none !important;
-                    background: #ffffff !important;
-                }
                 .navbar .navbar-collapse {
                     margin-top: 12px;
                     padding: 12px;
                     border-radius: 18px;
                     background: #f8fbfd;
                     border: 1.5px solid rgba(21, 185, 217, 0.2);
-                    will-change: height, opacity;
-                }
-                .navbar .collapsing {
-                    transition: height 0.2s ease !important;
                 }
                 .navbar .nav-link {
                     padding: 0.65rem 1rem !important;
-                    transition: color 0.15s ease, background-color 0.15s ease !important;
                 }
             }
+
             @media (max-width: 576px) {
                 .navbar {
                     padding: 12px 16px !important;
@@ -471,27 +595,65 @@
                 .navbar-brand img {
                     max-height: 46px;
                 }
-                .page-hero-shell {
+                .contact-hero-shell {
+                    margin-top: 14px;
                     padding: 20px 14px 8px;
                 }
-                .page-stage {
-                    padding: 1.6rem 1rem;
+                .contact-medical-frame {
+                    border-radius: 18px;
+                    padding: 8px;
                 }
-                .about-logo-wrap {
-                    padding: 0.42rem 0.9rem;
-                    border-radius: 15px;
+                .contact-medical-frame::before,
+                .contact-medical-frame::after {
+                    width: 30px;
+                    height: 30px;
+                    font-size: 0.8rem;
                 }
-                .about-title-logo {
-                    max-height: 44px;
-                    max-width: 150px;
+                .contact-medical-frame::before {
+                    top: -15px;
+                    left: 16px;
                 }
-                .contact-section-shell {
+                .contact-medical-frame::after {
+                    bottom: -15px;
+                    right: 16px;
+                }
+                .contact-stage {
                     padding: 1.65rem 1rem;
+                }
+                .contact-stage-title {
+                    font-size: 1.65rem;
+                }
+                .contact-logo-wrap {
+                    padding: 0.5rem 1rem;
+                    border-radius: 16px;
+                }
+                .contact-title-logo {
+                    max-height: 54px;
+                }
+                .contact-main-shell {
+                    padding: 1.6rem 1.15rem;
                     border-radius: 22px;
                 }
-                .btn-vrati-gore {
-                    right: 16px !important;
-                    bottom: 16px !important;
+                .contact-map-frame iframe {
+                    height: 290px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .slavija-topbar .topbar-info-link,
+                .slavija-topbar .topbar-social-btn,
+                .navbar-brand,
+                .navbar-brand img,
+                .navbar .nav-link,
+                .contact-tag-dot,
+                .contact-info-card,
+                .contact-icon-badge,
+                .contact-social-pill,
+                .hero-btn-wrap .btn,
+                .hero-btn-wrap .btn::after,
+                .zakazi-oblacic {
+                    animation: none;
+                    transition: none;
                 }
             }
         </style>
@@ -513,14 +675,14 @@
             <div class="row gx-0 align-items-center" style="height: 46px;">
                 <div class="col-lg-8 text-center text-lg-start mb-lg-0">
                     <div class="d-flex flex-wrap align-items-center gap-2">
-                        <a href="#" class="topbar-info-link"><i class="fas fa-map-marker-alt me-2"></i>Sajkaska 44, Novi Sad</a>
+                        <a href="#mapa-ordinacije" class="topbar-info-link"><i class="fas fa-map-marker-alt me-2"></i>Sajkaska 44, Novi Sad</a>
                         <a href="tel:+38134567890" class="topbar-info-link"><i class="fas fa-phone-alt me-2"></i>+38134567890</a>
                     </div>
                 </div>
                 <div class="col-lg-4 text-center text-lg-end">
                     <div class="d-flex align-items-center justify-content-end gap-2">
                         <a href="#" class="btn btn-square border rounded-circle topbar-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="btn btn-square border rounded-circle topbar-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/bosnicstefan/" target="_blank" rel="noopener" class="btn btn-square border rounded-circle topbar-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
             </div>
@@ -528,7 +690,7 @@
         <!-- Topbar End -->
 
 
-        <!-- Navbar Start -->
+        <!-- Navbar & Hero Start -->
         <div class="container-fluid position-relative p-0">
             <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-2">
                 <a href="index.html" class="navbar-brand p-0">
@@ -547,84 +709,104 @@
                 </div>
             </nav>
 
-            <!-- Gornji baner -->
-            <div class="page-hero-shell">
-                <div class="page-medical-frame">
-                    <div class="page-stage">
-                        <div class="page-hero-stack">
-                            <div class="page-tag-pill">
-                                <span class="page-tag-dot" aria-hidden="true"></span>
-                                <span>Slavija Physio · Novi Sad</span>
-                            </div>
-                            <div class="about-logo-wrap">
-                                <img src="img/Slavija Physio.png" alt="Slavija Physio" class="about-title-logo">
-                            </div>
-                            <p class="page-hero-lead">Javi nam se za zakazivanje pregleda, konsultaciju ili dodatne informacije — najbrže nas možeš dobiti telefonom ili porukom.</p>
+            <!-- Gornji medicinski baner za Kontakt -->
+            <div class="contact-hero-shell">
+                <div class="contact-medical-frame">
+                    <div class="contact-stage">
+                        <div class="contact-tag-pill">
+                            <span class="contact-tag-dot" aria-hidden="true"></span>
+                            <span>Kontakt &amp; Lokacija · Novi Sad</span>
                         </div>
+                        <h1 class="contact-stage-title">Kontaktiraj</h1>
+                        <div class="contact-logo-wrap">
+                            <img src="img/Slavija Physio.png" alt="Slavija Physio" class="contact-title-logo">
+                        </div>
+                        <p class="contact-stage-sub">Tu smo za pitanja, dogovor oko termina i brzi kontakt — poseti nas u Šajkaškoj 44 u Novom Sadu ili nas pozovi.</p>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Navbar End -->
+        <!-- Navbar & Hero End -->
 
 
         <!-- Contact Start -->
-        <div class="container-fluid py-5">
+        <div class="container-fluid contact py-5">
             <div class="container py-3">
-                <div class="contact-section-shell wow fadeInUp" data-wow-delay="0.15s">
-                    <div class="row g-4 mb-4">
-                        <div class="col-md-4">
-                            <div class="contact-info-card text-center">
-                                <div class="contact-icon-box">
-                                    <i class="fas fa-map-marker-alt"></i>
+                <div class="contact-main-shell">
+                    <div class="section-title text-center mb-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="sub-style">
+                            <h4 class="sub-title px-3 mb-0">Brzi kontakt</h4>
+                        </div>
+                        <h2 class="mb-2" style="font-weight: 700;">Gde se nalazimo i kako da zakažeš</h2>
+                        <p class="text-secondary mb-0">Sve informacije na jednom mestu za lak dolazak i brz dogovor oko pregleda.</p>
+                    </div>
+
+                    <!-- Adresa, Broj i Zakazivanje -->
+                    <div class="row g-4 mb-4 justify-content-center wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="contact-info-card">
+                                <div class="contact-icon-badge">
+                                    <i class="fa fa-map-marker-alt"></i>
                                 </div>
-                                <h5 class="mb-1" style="font-weight: 700;">Adresa</h5>
-                                <p class="text-secondary small mb-0">Šajkaška 44, Novi Sad</p>
+                                <h4 class="contact-card-title">Adresa</h4>
+                                <p class="contact-card-value">Šajkaška 44, Novi Sad, 21000</p>
+                                <a href="#mapa-ordinacije" class="contact-mini-btn">
+                                    <i class="fas fa-location-arrow"></i>Pogledaj na mapi
+                                </a>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="contact-info-card text-center">
-                                <div class="contact-icon-box">
-                                    <i class="fas fa-phone-alt"></i>
+
+                        <div class="col-md-6 col-lg-4">
+                            <div class="contact-info-card">
+                                <div class="contact-icon-badge">
+                                    <i class="fa fa-phone-alt"></i>
                                 </div>
-                                <h5 class="mb-1" style="font-weight: 700;">Telefon</h5>
-                                <p class="text-secondary small mb-2">
-                                    <a href="tel:+38134567890" class="text-decoration-none fw-semibold" style="color: var(--slavija-navy);">+381 34 567 890</a>
-                                </p>
-                                <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 btn-zakazi">Brzi prikaz broja</button>
+                                <h4 class="contact-card-title">Broj telefona</h4>
+                                <p class="contact-card-value">+381 345 67890</p>
+                                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                    <a href="tel:+38134567890" class="contact-mini-btn">
+                                        <i class="fas fa-phone"></i>Pozovi
+                                    </a>
+                                    <button type="button" class="contact-mini-btn" id="kopirajKontaktBroj">
+                                        <i class="far fa-copy"></i><span id="kontaktKopirajTekst">Kopiraj</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="contact-info-card text-center">
-                                <div class="contact-icon-box">
-                                    <i class="fas fa-calendar-check"></i>
+
+                        <div class="col-md-6 col-lg-4">
+                            <div class="contact-info-card">
+                                <div class="contact-icon-badge">
+                                    <i class="far fa-calendar-check"></i>
                                 </div>
-                                <h5 class="mb-1" style="font-weight: 700;">Zakazivanje</h5>
-                                <p class="text-secondary small mb-0">Po dogovoru i slobodnim terminima</p>
+                                <h4 class="contact-card-title">Zakazivanje termina</h4>
+                                <p class="contact-card-value">Po dogovoru · Sportisti i rekreativci</p>
+                                <button type="button" class="contact-mini-btn btn-zakazi">
+                                    <i class="fas fa-phone-alt"></i>Zakaži pregled
+                                </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="contact-info-card contact-form-box">
-                        <h4 class="mb-2" style="font-weight: 700;">Pošalji upit</h4>
-                        <p class="text-secondary small mb-4">Opiši ukratko zbog čega se javljaš (oporavak posle povrede, sportski pregled ili terapija) i ostavi kontakt.</p>
-                        <form id="kontaktForma">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <input type="text" class="form-control" placeholder="Ime i prezime" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="tel" class="form-control" placeholder="Broj telefona" required>
-                                </div>
-                                <div class="col-12">
-                                    <textarea class="form-control" rows="4" placeholder="Poruka ili željeni termin..." required></textarea>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" class="btn btn-primary rounded-pill text-white py-3 px-5">Pošalji poruku</button>
-                                    <span id="formaPotvrda" class="text-success small ms-3" style="display: none;">Poruka je pripremljena — za najbrži termin nas možete pozvati direktno.</span>
+                    <!-- Drustvene mreze i Google Mapa -->
+                    <div id="mapa-ordinacije" class="contact-map-panel wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+                            <div>
+                                <h4 class="mb-1" style="font-weight: 700; font-size: 1.15rem;">Lokacija ordinacije na mapi</h4>
+                                <p class="text-secondary small mb-0">Šajkaška 44, Novi Sad — klikni za uvećanje ili rutu.</p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <a class="contact-social-pill" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a class="contact-social-pill" href="https://www.instagram.com/bosnicstefan/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <div class="hero-btn-wrap ms-1">
+                                    <a href="#" class="btn btn-primary rounded-pill text-white py-2 px-4 btn-zakazi">Zakazi pregled</a>
                                 </div>
                             </div>
-                        </form>
+                        </div>
+
+                        <div class="contact-map-frame">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2807.7911310971026!2d19.834950799999998!3d45.2722328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475b10f93df49b2d%3A0xe9c9a95500f35c15!2sOFK%20Slavija!5e0!3m2!1ssr!2srs!4v1796816161244!5m2!1ssr!2srs" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Mapa lokacije Slavija Physio u Novom Sadu"></iframe>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -656,7 +838,7 @@
 
 
         <!-- Back to Top -->
-        <a href="#vrh" class="btn btn-primary btn-lg-square back-to-top btn-vrati-gore" aria-label="Vrati se na vrh"><i class="fa fa-arrow-up"></i></a>
+        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
 
 
         <!-- JavaScript Libraries -->
@@ -670,13 +852,15 @@
         <!-- Template Javascript -->
         <script src="js/main.js"></script>
 
-        <!-- Skripta za oblacic, formu i dugme vrati na vrh -->
+        <!-- Skripta za oblacic i kopiranje broja -->
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const modal = document.getElementById('zakaziModal');
                 const closeBtn = document.getElementById('zatvoriZakazi');
                 const copyBtn = document.getElementById('kopirajBroj');
                 const copyMsg = document.getElementById('kopiranoPoruka');
+                const contactCopyBtn = document.getElementById('kopirajKontaktBroj');
+                const contactCopyText = document.getElementById('kontaktKopirajTekst');
                 const phoneNumber = '+38134567890';
 
                 document.addEventListener('click', function (e) {
@@ -716,35 +900,14 @@
                     });
                 });
 
-                const form = document.getElementById('kontaktForma');
-                const formMsg = document.getElementById('formaPotvrda');
-                if (form && formMsg) {
-                    form.addEventListener('submit', function (e) {
-                        e.preventDefault();
-                        formMsg.style.display = 'inline';
-                        form.reset();
-                    });
-                }
-
-                const backToTopBtn = document.querySelector('.btn-vrati-gore');
-                if (backToTopBtn) {
-                    function proveriSkrol() {
-                        if (window.scrollY > 250 || document.documentElement.scrollTop > 250) {
-                            backToTopBtn.classList.add('show');
-                        } else {
-                            backToTopBtn.classList.remove('show');
-                        }
-                    }
-
-                    window.addEventListener('scroll', proveriSkrol, { passive: true });
-                    proveriSkrol();
-
-                    backToTopBtn.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        window.scrollTo({
-                            top: 0,
-                            behavior: 'smooth'
+                if (contactCopyBtn) {
+                    contactCopyBtn.addEventListener('click', function () {
+                        navigator.clipboard.writeText(phoneNumber).then(function () {
+                            const prev = contactCopyText.textContent;
+                            contactCopyText.textContent = 'Kopirano!';
+                            setTimeout(function () {
+                                contactCopyText.textContent = prev;
+                            }, 2000);
                         });
                     });
                 }
