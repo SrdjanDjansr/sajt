@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 
     <head>
         <meta charset="utf-8">
-        <title>Zasto Slavija Physio - Slavija Physio</title>
+        <title>Zašto Slavija Physio — Slavija Physio Novi Sad</title>
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="" name="keywords">
-        <meta content="Zasto bas Slavija Physio - individualni pristup, siguran oporavak, prevencija povreda i posvecen rad u Novom Sadu" name="description">
-<link rel="icon" type="image/png" href="img/Slavija%20Physio.png">
+        <meta content="zasto Slavija Physio, fizioterapija Novi Sad, individualni plan terapije, oporavak posle povreda, prevencija povreda" name="keywords">
+        <meta content="Zašto baš Slavija Physio u Novom Sadu — individualni pristup, siguran oporavak, prevencija povreda i posvećen rad sa fizioterapeutom." name="description">
+        <link rel="icon" type="image/png" href="img/Slavija%20Physio.png">
+
         <!-- Google Web Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -484,13 +485,45 @@
                 margin: 0.4rem 0 1.2rem;
             }
 
+            /* ===== VRATI NA VRH DUGME ===== */
+            .btn-vrati-gore {
+                position: fixed !important;
+                right: 24px !important;
+                bottom: 24px !important;
+                z-index: 9990 !important;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease !important;
+            }
+            .btn-vrati-gore.show {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .btn-vrati-gore:hover {
+                transform: translateY(-3px);
+            }
+
+            /* ===== TELEFONI ===== */
             @media (max-width: 991.98px) {
+                .navbar {
+                    backdrop-filter: none !important;
+                    -webkit-backdrop-filter: none !important;
+                    background: #ffffff !important;
+                }
                 .navbar .navbar-collapse {
                     margin-top: 12px;
                     padding: 12px;
                     border-radius: 18px;
                     background: #f8fbfd;
                     border: 1.5px solid rgba(21, 185, 217, 0.2);
+                    will-change: height, opacity;
+                }
+                .navbar .collapsing {
+                    transition: height 0.2s ease !important;
+                }
+                .navbar .nav-link {
+                    padding: 0.65rem 1rem !important;
+                    transition: color 0.15s ease, background-color 0.15s ease !important;
                 }
             }
             @media (max-width: 576px) {
@@ -518,6 +551,10 @@
                 .feature-section-shell {
                     padding: 1.65rem 1rem;
                     border-radius: 22px;
+                }
+                .btn-vrati-gore {
+                    right: 16px !important;
+                    bottom: 16px !important;
                 }
             }
         </style>
@@ -708,7 +745,7 @@
 
 
         <!-- Back to Top -->
-        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+        <a href="#vrh" class="btn btn-primary btn-lg-square back-to-top btn-vrati-gore" aria-label="Vrati se na vrh"><i class="fa fa-arrow-up"></i></a>
 
 
         <!-- JavaScript Libraries -->
@@ -722,7 +759,7 @@
         <!-- Template Javascript -->
         <script src="js/main.js"></script>
 
-        <!-- Skripta za oblacic -->
+        <!-- Skripta za oblacic i dugme vrati na vrh -->
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const modal = document.getElementById('zakaziModal');
@@ -767,6 +804,29 @@
                         }, 2000);
                     });
                 });
+
+                const backToTopBtn = document.querySelector('.btn-vrati-gore');
+                if (backToTopBtn) {
+                    function proveriSkrol() {
+                        if (window.scrollY > 250 || document.documentElement.scrollTop > 250) {
+                            backToTopBtn.classList.add('show');
+                        } else {
+                            backToTopBtn.classList.remove('show');
+                        }
+                    }
+
+                    window.addEventListener('scroll', proveriSkrol, { passive: true });
+                    proveriSkrol();
+
+                    backToTopBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    });
+                }
             });
         </script>
 
