@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Slavija Physio</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="Slavija Physio - fizioterapija i sportski pregled, Novi Sad" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <!-- Moje izmene (font, animacije, telefon, oblacic) -->
+        <style>
+            /* ===== FONT ===== */
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+            h1, h2, h3, h4, h5, h6,
+            .navbar .nav-link,
+            .btn,
+            .sub-title {
+                font-family: 'Poppins', sans-serif;
+            }
+
+            /* ===== HERO ANIMACIJE ===== */
+            .header-carousel-item {
+                overflow: hidden;
+                background: #0b2a4a;
+            }
+
+            .header-carousel-item > img {
+                animation:
+                    heroReveal 1.4s cubic-bezier(.77, 0, .18, 1) both,
+                    heroSettle 2.6s ease-out both;
+            }
+            @keyframes heroReveal {
+                from { clip-path: inset(100% 0 0 0); }
+                to   { clip-path: inset(0 0 0 0); }
+            }
+            @keyframes heroSettle {
+                from { transform: scale(1.25); filter: brightness(0.6); }
+                to   { transform: scale(1);    filter: brightness(1); }
+            }
+
+            .carousel-caption-content > :first-child {
+                animation:
+                    heroPop 0.9s cubic-bezier(.34, 1.56, .64, 1) 1.1s both,
+                    logoFloat 4s ease-in-out 2.2s infinite;
+            }
+            @keyframes heroPop {
+                0%   { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+                100% { opacity: 1; transform: scale(1) rotate(0); }
+            }
+            @keyframes logoFloat {
+                0%, 100% { transform: translateY(0); }
+                50%      { transform: translateY(-8px); }
+            }
+
+            .navbar-brand img {
+                animation: navLogoDrop 1s cubic-bezier(.34, 1.56, .64, 1) 0.3s both;
+            }
+            @keyframes navLogoDrop {
+                from { opacity: 0; transform: translateY(-40px) scale(0.7); }
+                to   { opacity: 1; transform: translateY(0) scale(1); }
+            }
+
+            .carousel-caption-content .btn {
+                position: relative;
+                overflow: hidden;
+                animation: heroSlideIn 0.8s cubic-bezier(.22, 1, .36, 1) 1.8s both;
+                transition: transform 0.25s ease;
+            }
+            .carousel-caption-content .btn:hover {
+                transform: translateY(-3px) scale(1.05);
+            }
+            @keyframes heroSlideIn {
+                from { opacity: 0; transform: translateX(-60px); }
+                to   { opacity: 1; transform: translateX(0); }
+            }
+            .carousel-caption-content .btn::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -75%;
+                width: 50%;
+                height: 100%;
+                background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+                transform: skewX(-20deg);
+                animation: btnShine 3.5s ease-in-out 2.9s infinite;
+            }
+            @keyframes btnShine {
+                0%        { left: -75%; }
+                40%, 100% { left: 130%; }
+            }
+
+            /* ===== OBLACIC ZA ZAKAZIVANJE ===== */
+            .zakazi-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(11, 42, 74, 0.55);
+                backdrop-filter: blur(4px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+                z-index: 9999;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0.25s ease;
+            }
+            .zakazi-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+            .zakazi-oblacic {
+                position: relative;
+                background: #ffffff;
+                border-radius: 24px;
+                padding: 2rem 1.75rem 1.75rem;
+                max-width: 370px;
+                width: 100%;
+                text-align: center;
+                box-shadow: 0 20px 50px rgba(11, 42, 74, 0.25);
+                transform: scale(0.85) translateY(15px);
+                transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+            }
+            .zakazi-overlay.active .zakazi-oblacic {
+                transform: scale(1) translateY(0);
+            }
+            .zakazi-close {
+                position: absolute;
+                top: 14px;
+                right: 16px;
+                width: 34px;
+                height: 34px;
+                border: none;
+                border-radius: 50%;
+                background: #f1f5f9;
+                color: #334155;
+                font-size: 1.25rem;
+                line-height: 1;
+                cursor: pointer;
+                transition: background 0.2s ease, transform 0.2s ease;
+            }
+            .zakazi-close:hover {
+                background: #e2e8f0;
+                transform: rotate(90deg);
+            }
+            .zakazi-icon {
+                width: 64px;
+                height: 64px;
+                margin: 0 auto 1rem;
+                border-radius: 50%;
+                background: rgba(21, 185, 217, 0.12);
+                color: var(--bs-primary, #15b9d9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.6rem;
+            }
+            .zakazi-phone-link {
+                display: inline-block;
+                font-family: 'Poppins', sans-serif;
+                font-size: 1.45rem;
+                font-weight: 700;
+                color: #0b2a4a;
+                text-decoration: none;
+                margin: 0.4rem 0 1.2rem;
+                transition: color 0.2s ease;
+            }
+            .zakazi-phone-link:hover {
+                color: var(--bs-primary, #15b9d9);
+            }
+
+            /* ===== TELEFONI ===== */
+            @media (max-width: 576px) {
+                .header-carousel-item > img {
+                    min-height: 480px;
+                    object-fit: cover;
+                }
+                .carousel-caption-content .btn {
+                    padding-left: 1.5rem !important;
+                    padding-right: 1.5rem !important;
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .header-carousel-item > img,
+                .carousel-caption-content > :first-child,
+                .carousel-caption-content .btn,
+                .carousel-caption-content .btn::after,
+                .navbar-brand img,
+                .zakazi-oblacic {
+                    animation: none;
+                    transition: none;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid bg-dark px-5 d-none d-lg-block">
+            <div class="row gx-0 align-items-center" style="height: 45px;">
+                <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                    <div class="d-flex flex-wrap">
+                        <a href="#" class="text-light me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Sajkaska 44, Novi Sad</a>
+                        <a href="tel:+38134567890" class="text-light me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+38134567890</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <div class="d-flex align-items-center justify-content-end">
+                        <a href="#" class="btn btn-light btn-square border rounded-circle nav-fill me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-light btn-square border rounded-circle nav-fill me-3"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+                <a href="index.html" class="navbar-brand p-0">
+                    <img src="img/Slavija Physio.png" alt="Logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        <a href="index.html" class="nav-item nav-link active">Pocetna</a>
+                        <a href="about.html" class="nav-item nav-link">O Nama</a>
+                        <a href="contact.html" class="nav-item nav-link">Kontaktiraj</a>
+                    </div>
+                </div>
+            </nav>
+
+
+            <!-- Carousel Start -->
+            <div class="header-carousel owl-carousel">
+                <div class="header-carousel-item">
+                    <img src="img/blog-2.jpg" class="img-fluid w-100" alt="Image">
+                    <div class="carousel-caption">
+                        <div class="carousel-caption-content p-3">
+                            <img src="img/Slavija Physio.png" alt="Slavija Physio" class="d-block mx-auto mb-4" style="max-width: 180px; width: 100%; height: auto;">
+
+                            <a class="btn btn-primary rounded-pill text-white py-3 px-5 btn-zakazi" href="#">ZAKAZI BESPLATAN PREGLED</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel End -->
+        </div>
+        <!-- Navbar & Hero End -->
+
+
+        <!-- About Start -->
+        <div class="container-fluid about bg-light py-5">
+            <div class="container py-5">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-5 wow fadeInLeft" data-wow-delay="0.2s">
+                        <div class="about-img pb-5 ps-5">
+                            <img src="img/about-1.jpg" class="img-fluid rounded w-100" style="object-fit: cover;" alt="Image">
+                        </div>
+                    </div>
+                    <div class="col-lg-7 wow fadeInRight" data-wow-delay="0.4s">
+                        <div class="section-title text-start mb-5">
+                            <h4 class="sub-title pe-3 mb-0">Be READY!</h4>
+                            <h1 class="display-3 mb-4">Usluge koje pruzamo</h1>
+
+                            <div class="mb-4">
+                                <p class="text-secondary"><i class="fa fa-check text-primary me-2"></i> Oporavak.</p>
+                                <p class="text-secondary"><i class="fa fa-check text-primary me-2"></i> Sportski pregled.</p>
+                                <p class="text-secondary"><i class="fa fa-check text-primary me-2"></i> Vise vrsta terapija.</p>
+                            </div>
+                            <a href="#" class="btn btn-primary rounded-pill text-white py-3 px-5 btn-zakazi">Zakazi pregled!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About End -->
+
+        <!-- Feature Start -->
+        <div class="container-fluid feature py-5">
+            <div class="container py-5">
+                <div class="section-title mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="sub-style">
+                        <h4 class="sub-title px-3 mb-0">Zasto bas Slavija physio</h4>
+                    </div>
+
+                    <p class="mb-0">Osoblje Slavija Physio ce te dovesti da budes 100% spreman/na za nove izazove!</p>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="row-cols-1 feature-item p-4">
+                            <div class="col-12">
+                                <div class="feature-icon mb-4">
+                                    <div class="p-3 d-inline-flex bg-white rounded">
+                                        <i class="fas fa-diagnoses fa-4x text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="feature-content d-flex flex-column">
+                                    <h5 class="mb-4">Prilagodljivost</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="row-cols-1 feature-item p-4">
+                            <div class="col-12">
+                                <div class="feature-icon mb-4">
+                                    <div class="p-3 d-inline-flex bg-white rounded">
+                                        <i class="fas fa-briefcase-medical fa-4x text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="feature-content d-flex flex-column">
+                                    <h5 class="mb-4">Bezbedan oporavak</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="row-cols-1 feature-item p-4">
+                            <div class="col-12">
+                                <div class="feature-icon mb-4">
+                                    <div class="p-3 d-inline-flex bg-white rounded">
+                                        <i class="fas fa-hospital-user fa-4x text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="feature-content d-flex flex-column">
+                                    <h5 class="mb-4">Prevencija</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="row-cols-1 feature-item p-4">
+                            <div class="col-12">
+                                <div class="feature-icon mb-4">
+                                    <div class="p-3 d-inline-flex bg-white rounded">
+                                        <i class="fas fa-spa fa-4x text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="feature-content d-flex flex-column">
+                                    <h5 class="mb-4">Komfor</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-center wow fadeInUp" data-wow-delay="0.2s">
+                        <a href="#" class="btn btn-primary rounded-pill text-white py-3 px-5 btn-zakazi">Zakazi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Feature End -->
+
+
+        <!-- Oblacic za zakazivanje -->
+        <div id="zakaziModal" class="zakazi-overlay" aria-hidden="true">
+            <div class="zakazi-oblacic" role="dialog" aria-modal="true" aria-labelledby="zakaziNaslov">
+                <button type="button" class="zakazi-close" id="zatvoriZakazi" aria-label="Zatvori">&times;</button>
+                <div class="zakazi-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h4 id="zakaziNaslov" class="mb-1" style="color: #0b2a4a; font-weight: 700;">Zakazivanje termina</h4>
+                <p class="text-muted small mb-2">Pozovite nas ili pošaljite poruku:</p>
+                <a href="tel:+38134567890" class="zakazi-phone-link" id="brojTelefona">+381 34 567 890</a>
+                <div class="d-flex gap-2 justify-content-center">
+                    <a href="tel:+38134567890" class="btn btn-primary rounded-pill text-white px-4 py-2">
+                        <i class="fas fa-phone-alt me-2"></i>Pozovi
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2" id="kopirajBroj">
+                        <i class="far fa-copy me-1"></i>Kopiraj
+                    </button>
+                </div>
+                <small id="kopiranoPoruka" class="text-success d-block mt-2" style="opacity: 0; transition: opacity 0.2s;">Broj je kopiran!</small>
+            </div>
+        </div>
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/wow/wow.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+
+        <!-- Skripta za oblacic -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const modal = document.getElementById('zakaziModal');
+                const closeBtn = document.getElementById('zatvoriZakazi');
+                const copyBtn = document.getElementById('kopirajBroj');
+                const copyMsg = document.getElementById('kopiranoPoruka');
+                const phoneNumber = '+38134567890';
+
+                // Otvara oblacic na klik bilo kog dugmeta sa klasom .btn-zakazi
+                document.addEventListener('click', function (e) {
+                    const trigger = e.target.closest('.btn-zakazi');
+                    if (trigger) {
+                        e.preventDefault();
+                        modal.classList.add('active');
+                        modal.setAttribute('aria-hidden', 'false');
+                    }
+                });
+
+                function zatvoriModal() {
+                    modal.classList.remove('active');
+                    modal.setAttribute('aria-hidden', 'true');
+                }
+
+                closeBtn.addEventListener('click', zatvoriModal);
+
+                // Zatvara klikom van oblacica
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        zatvoriModal();
+                    }
+                });
+
+                // Zatvara na ESC taster
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        zatvoriModal();
+                    }
+                });
+
+                // Kopiranje broja telefona
+                copyBtn.addEventListener('click', function () {
+                    navigator.clipboard.writeText(phoneNumber).then(function () {
+                        copyMsg.style.opacity = '1';
+                        setTimeout(function () {
+                            copyMsg.style.opacity = '0';
+                        }, 2000);
+                    });
+                });
+            });
+        </script>
+
+    </body>
+
+</html>
