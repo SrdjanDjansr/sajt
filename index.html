@@ -37,7 +37,7 @@
                 max-width: 100%;
             }
             .container-fluid,
-            .header-carousel,
+            .hero-static,
             .header-carousel-item {
                 max-width: 100%;
                 overflow-x: clip;
@@ -49,6 +49,25 @@
                 font-family: 'Poppins', sans-serif;
             }
 
+            /* ===== FIKSNI HERO (BEZ SLIDESHOW POMERANJA) ===== */
+            .hero-static {
+                position: relative;
+                width: 100%;
+            }
+            .hero-static .header-carousel-item {
+                position: relative;
+                width: 100%;
+            }
+            .hero-static .carousel-caption {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+                background: rgba(11, 42, 74, 0.28);
+            }
+
             /* ===== HERO ANIMACIJE ===== */
             .header-carousel-item {
                 overflow: hidden;
@@ -56,6 +75,8 @@
             }
 
             .header-carousel-item > img {
+                display: block;
+                width: 100%;
                 animation:
                     heroReveal 1.4s cubic-bezier(.77, 0, .18, 1) both,
                     heroSettle 2.6s ease-out both;
@@ -297,8 +318,8 @@
             </nav>
 
 
-            <!-- Carousel Start -->
-            <div class="header-carousel owl-carousel">
+            <!-- Hero Start (bez slideshow-a) -->
+            <div class="hero-static">
                 <div class="header-carousel-item">
                     <img src="img/blog-2.jpg" class="img-fluid w-100" alt="Image">
                     <div class="carousel-caption">
@@ -310,7 +331,7 @@
                     </div>
                 </div>
             </div>
-            <!-- Carousel End -->
+            <!-- Hero End -->
         </div>
         <!-- Navbar & Hero End -->
 
