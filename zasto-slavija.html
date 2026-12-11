@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Zasto Slavija Physio - Slavija Physio</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="Zasto bas Slavija Physio - individualni pristup, siguran oporavak, prevencija povreda i posvecen rad u Novom Sadu" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --slavija-teal: #15b9d9;
+                --slavija-teal-dark: #0c8da8;
+                --slavija-navy: #0b2a4a;
+                --slavija-text: #334155;
+                --slavija-muted: #64748b;
+                --bs-primary: #15b9d9;
+            }
+
+            html,
+            body {
+                font-family: 'Inter', sans-serif;
+                color: var(--slavija-text);
+                overflow-x: hidden;
+                max-width: 100%;
+                background: #f8fbfd;
+            }
+            .container-fluid,
+            .page-hero-shell,
+            .page-stage {
+                max-width: 100%;
+                overflow-x: clip;
+            }
+            h1, h2, h3, h4, h5, h6,
+            .navbar .nav-link,
+            .btn,
+            .sub-title {
+                font-family: 'Poppins', sans-serif;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                color: var(--slavija-navy);
+            }
+            .text-primary {
+                color: var(--slavija-teal-dark) !important;
+            }
+            .text-secondary {
+                color: var(--slavija-text) !important;
+            }
+            .text-muted {
+                color: var(--slavija-muted) !important;
+            }
+            .btn-primary {
+                background-color: var(--slavija-teal) !important;
+                border-color: var(--slavija-teal) !important;
+                color: #ffffff !important;
+            }
+            .btn-primary:hover,
+            .btn-primary:focus {
+                background-color: var(--slavija-teal-dark) !important;
+                border-color: var(--slavija-teal-dark) !important;
+                color: #ffffff !important;
+            }
+
+            /* ===== SREDJEN HEADER / TOPBAR ===== */
+            .slavija-topbar {
+                background: linear-gradient(90deg, #09213b 0%, #0b2a4a 60%, #0e3861 100%) !important;
+                border-bottom: 1px solid rgba(21, 185, 217, 0.28);
+            }
+            .slavija-topbar .topbar-info-link {
+                color: #e2e8f0 !important;
+                font-size: 0.84rem;
+                font-weight: 500;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                padding: 4px 10px;
+                border-radius: 999px;
+                transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+            }
+            .slavija-topbar .topbar-info-link i {
+                color: var(--slavija-teal) !important;
+            }
+            .slavija-topbar .topbar-info-link:hover {
+                color: #ffffff !important;
+                background-color: rgba(21, 185, 217, 0.14);
+                transform: translateY(-1px);
+            }
+            .slavija-topbar .topbar-social-btn {
+                width: 31px !important;
+                height: 31px !important;
+                background: rgba(255, 255, 255, 0.08) !important;
+                color: #ffffff !important;
+                border: 1px solid rgba(21, 185, 217, 0.35) !important;
+                font-size: 0.78rem;
+                transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+            }
+            .slavija-topbar .topbar-social-btn:hover {
+                background: var(--slavija-teal) !important;
+                border-color: var(--slavija-teal) !important;
+                color: #ffffff !important;
+                transform: translateY(-2px) scale(1.06);
+            }
+
+            /* ===== SREDJEN MENI BAR / NAVBAR ===== */
+            .navbar {
+                position: relative;
+                z-index: 20;
+                background: rgba(255, 255, 255, 0.98) !important;
+                min-height: 82px;
+                border-bottom: 1.5px solid rgba(21, 185, 217, 0.18);
+                box-shadow: 0 8px 26px rgba(11, 42, 74, 0.05);
+                backdrop-filter: blur(8px);
+            }
+            .navbar-brand {
+                display: inline-flex;
+                align-items: center;
+                padding: 4px 0 !important;
+                transition: transform 0.25s ease;
+            }
+            .navbar-brand:hover {
+                transform: scale(1.03);
+            }
+            .navbar-brand img {
+                max-height: 56px;
+                width: auto;
+                animation: navLogoDrop 1s cubic-bezier(.34, 1.56, .64, 1) 0.25s both;
+            }
+            @keyframes navLogoDrop {
+                from { opacity: 0; transform: translateY(-20px) scale(0.8); }
+                to   { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .navbar .navbar-nav {
+                gap: 0.4rem;
+            }
+            .navbar .nav-link {
+                position: relative;
+                color: var(--slavija-navy) !important;
+                font-weight: 600 !important;
+                font-size: 0.96rem;
+                padding: 0.55rem 1.05rem !important;
+                border-radius: 999px;
+                transition: color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+            }
+            .navbar .nav-link:hover {
+                color: var(--slavija-teal-dark) !important;
+                background-color: rgba(21, 185, 217, 0.08);
+                transform: translateY(-1px);
+            }
+            .navbar .nav-link.active {
+                color: var(--slavija-teal-dark) !important;
+                background-color: rgba(21, 185, 217, 0.12);
+            }
+            @media (min-width: 992px) {
+                .navbar .nav-link.active::after,
+                .navbar .nav-link:hover::after {
+                    content: "";
+                    position: absolute;
+                    left: 1.05rem;
+                    right: 1.05rem;
+                    bottom: 4px;
+                    height: 2.5px;
+                    border-radius: 99px;
+                    background: linear-gradient(90deg, var(--slavija-teal), var(--slavija-navy));
+                }
+            }
+            .navbar-toggler {
+                border: 1.5px solid rgba(21, 185, 217, 0.35) !important;
+                border-radius: 12px !important;
+                padding: 0.45rem 0.7rem !important;
+                color: var(--slavija-navy) !important;
+            }
+
+            /* ===== GORNJI BANER ===== */
+            .page-hero-shell {
+                position: relative;
+                width: 100%;
+                margin-top: 14px;
+                padding: 20px 22px 12px;
+                background: #f4f9fc;
+            }
+            .page-medical-frame {
+                position: relative;
+                border: 2px solid rgba(21, 185, 217, 0.45);
+                border-radius: 24px;
+                padding: 12px;
+                background: #ffffff;
+                box-shadow: 0 14px 36px rgba(11, 42, 74, 0.08);
+            }
+            .page-medical-frame::before,
+            .page-medical-frame::after {
+                content: "\f0fa";
+                font-family: "Font Awesome 5 Free";
+                font-weight: 900;
+                position: absolute;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: #ffffff;
+                border: 2px solid var(--slavija-teal);
+                color: var(--slavija-teal-dark);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.9rem;
+                z-index: 4;
+                box-shadow: 0 4px 12px rgba(11, 42, 74, 0.12);
+            }
+            .page-medical-frame::before {
+                top: -18px;
+                left: 24px;
+            }
+            .page-medical-frame::after {
+                content: "\f21e";
+                bottom: -18px;
+                right: 24px;
+            }
+            .page-stage {
+                position: relative;
+                border-radius: 18px;
+                padding: 2.3rem 1.5rem;
+                text-align: center;
+                background:
+                    radial-gradient(circle at 15% 20%, rgba(21, 185, 217, 0.16), transparent 45%),
+                    radial-gradient(circle at 85% 80%, rgba(11, 42, 74, 0.1), transparent 45%),
+                    linear-gradient(135deg, #ffffff 0%, #eef8fc 55%, #e1f3fb 100%);
+            }
+            .page-tag-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                background: rgba(255, 255, 255, 0.95);
+                border: 1px solid rgba(21, 185, 217, 0.35);
+                color: var(--slavija-navy);
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.76rem;
+                font-weight: 600;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                padding: 0.42rem 1rem;
+                border-radius: 999px;
+                margin-bottom: 0.9rem;
+            }
+            .page-tag-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--slavija-teal);
+            }
+
+            /* ===== OBLACICI ===== */
+            .feature-section-shell {
+                background: linear-gradient(180deg, #f4f9fc 0%, #ffffff 100%);
+                border-radius: 28px;
+                border: 2px solid rgba(21, 185, 217, 0.22);
+                padding: 2.5rem 1.75rem;
+                box-shadow: 0 14px 36px rgba(11, 42, 74, 0.06);
+            }
+            .slavija-oblacic-card {
+                position: relative;
+                height: 100%;
+                background: linear-gradient(160deg, #ffffff 0%, #f1faff 100%);
+                border: 2px solid rgba(21, 185, 217, 0.25);
+                border-radius: 26px;
+                padding: 1.85rem 1.45rem 1.65rem;
+                text-align: center;
+                overflow: hidden;
+                box-shadow: 0 12px 28px rgba(11, 42, 74, 0.06);
+                transition: transform 0.3s cubic-bezier(.22, 1, .36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            }
+            .slavija-oblacic-card:hover {
+                transform: translateY(-8px);
+                border-color: rgba(21, 185, 217, 0.65);
+                box-shadow: 0 20px 40px rgba(11, 42, 74, 0.12);
+            }
+            .slavija-oblacic-icon {
+                position: relative;
+                z-index: 1;
+                width: 76px;
+                height: 76px;
+                margin: 0 auto 1.15rem;
+                border-radius: 22px;
+                background: linear-gradient(135deg, rgba(21, 185, 217, 0.16), rgba(11, 42, 74, 0.08));
+                border: 1.5px solid rgba(21, 185, 217, 0.32);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1), background 0.3s ease;
+            }
+            .slavija-oblacic-card:hover .slavija-oblacic-icon {
+                transform: scale(1.08) rotate(-3deg);
+                background: linear-gradient(135deg, var(--slavija-teal), var(--slavija-navy));
+            }
+            .slavija-oblacic-icon i {
+                font-size: 1.9rem !important;
+                color: var(--slavija-teal-dark) !important;
+                transition: color 0.3s ease;
+            }
+            .slavija-oblacic-card:hover .slavija-oblacic-icon i {
+                color: #ffffff !important;
+            }
+            .slavija-oblacic-title {
+                color: var(--slavija-navy);
+                font-weight: 700;
+                font-size: 1.08rem;
+                margin-bottom: 0.45rem !important;
+            }
+            .slavija-oblacic-desc {
+                color: var(--slavija-text);
+                font-size: 0.86rem;
+                line-height: 1.5;
+                margin-bottom: 0;
+            }
+
+            /* ===== DODATNA SEKCIJA: KAKO IZGLEDA RAD ===== */
+            .why-practice-box {
+                margin-top: 2.25rem;
+                background: #ffffff;
+                border: 1.5px solid rgba(21, 185, 217, 0.24);
+                border-radius: 22px;
+                padding: 1.65rem 1.5rem;
+                box-shadow: 0 10px 24px rgba(11, 42, 74, 0.04);
+            }
+            .why-step-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.85rem;
+            }
+            .why-step-num {
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+                border-radius: 12px;
+                background: rgba(21, 185, 217, 0.14);
+                color: var(--slavija-navy);
+                font-family: 'Poppins', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero-btn-wrap {
+                display: inline-block;
+            }
+            .hero-btn-wrap .btn {
+                transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), box-shadow 0.28s ease !important;
+                box-shadow: 0 10px 24px rgba(21, 185, 217, 0.32);
+            }
+            .hero-btn-wrap .btn:hover {
+                transform: translateY(-4px) scale(1.04) !important;
+                box-shadow: 0 16px 32px rgba(21, 185, 217, 0.45) !important;
+            }
+
+            /* ===== OBLACIC ZA ZAKAZIVANJE ===== */
+            .zakazi-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(11, 42, 74, 0.55);
+                backdrop-filter: blur(4px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+                z-index: 9999;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0.25s ease;
+            }
+            .zakazi-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+            .zakazi-oblacic {
+                position: relative;
+                background: #ffffff;
+                border-radius: 24px;
+                padding: 2rem 1.75rem 1.75rem;
+                max-width: 370px;
+                width: 100%;
+                text-align: center;
+                box-shadow: 0 20px 50px rgba(11, 42, 74, 0.25);
+                transform: scale(0.85) translateY(15px);
+                transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+            }
+            .zakazi-overlay.active .zakazi-oblacic {
+                transform: scale(1) translateY(0);
+            }
+            .zakazi-close {
+                position: absolute;
+                top: 14px;
+                right: 16px;
+                width: 34px;
+                height: 34px;
+                border: none;
+                border-radius: 50%;
+                background: #f1f5f9;
+                color: var(--slavija-text);
+                font-size: 1.25rem;
+                line-height: 1;
+                cursor: pointer;
+            }
+            .zakazi-icon {
+                width: 64px;
+                height: 64px;
+                margin: 0 auto 1rem;
+                border-radius: 50%;
+                background: rgba(21, 185, 217, 0.12);
+                color: var(--slavija-teal-dark);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.6rem;
+            }
+            .zakazi-phone-link {
+                display: inline-block;
+                font-family: 'Poppins', sans-serif;
+                font-size: 1.45rem;
+                font-weight: 700;
+                color: var(--slavija-navy);
+                text-decoration: none;
+                margin: 0.4rem 0 1.2rem;
+            }
+
+            @media (max-width: 991.98px) {
+                .navbar .navbar-collapse {
+                    margin-top: 12px;
+                    padding: 12px;
+                    border-radius: 18px;
+                    background: #f8fbfd;
+                    border: 1.5px solid rgba(21, 185, 217, 0.2);
+                }
+            }
+            @media (max-width: 576px) {
+                .navbar {
+                    padding: 12px 16px !important;
+                    min-height: 70px;
+                }
+                .navbar-brand img {
+                    max-height: 46px;
+                }
+                .page-hero-shell {
+                    padding: 20px 14px 8px;
+                }
+                .page-stage {
+                    padding: 1.6rem 1rem;
+                }
+                .feature-section-shell {
+                    padding: 1.65rem 1rem;
+                    border-radius: 22px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid slavija-topbar px-5 d-none d-lg-block">
+            <div class="row gx-0 align-items-center" style="height: 46px;">
+                <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="#" class="topbar-info-link"><i class="fas fa-map-marker-alt me-2"></i>Sajkaska 44, Novi Sad</a>
+                        <a href="tel:+38134567890" class="topbar-info-link"><i class="fas fa-phone-alt me-2"></i>+38134567890</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <div class="d-flex align-items-center justify-content-end gap-2">
+                        <a href="#" class="btn btn-square border rounded-circle topbar-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-square border rounded-circle topbar-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar Start -->
+        <div class="container-fluid position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-2">
+                <a href="index.html" class="navbar-brand p-0">
+                    <img src="img/Slavija Physio.png" alt="Logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Meni">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0 align-items-lg-center">
+                        <a href="index.html" class="nav-item nav-link">Pocetna</a>
+                        <a href="zasto-slavija.html" class="nav-item nav-link active">Zasto Slavija</a>
+                        <a href="about.html" class="nav-item nav-link">O Nama</a>
+                        <a href="contact.html" class="nav-item nav-link">Kontaktiraj</a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Gornji baner -->
+            <div class="page-hero-shell">
+                <div class="page-medical-frame">
+                    <div class="page-stage">
+                        <div class="page-tag-pill">
+                            <span class="page-tag-dot" aria-hidden="true"></span>
+                            <span>Slavija Physio · Novi Sad</span>
+                        </div>
+                        <h1 class="mb-2">Zasto bas Slavija Physio</h1>
+                        <p class="text-secondary mb-0" style="max-width: 600px; margin: 0 auto;">Svaki tretman gradimo oko tvog trenutnog stanja, cilja i ritma — bilo da se vraćaš posle povrede ili želiš da telo bude spremno za napor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Navbar End -->
+
+
+        <!-- Feature Start -->
+        <div class="container-fluid feature py-5">
+            <div class="container py-3">
+                <div class="feature-section-shell">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="slavija-oblacic-card">
+                                <div class="slavija-oblacic-icon">
+                                    <i class="fas fa-diagnoses"></i>
+                                </div>
+                                <h5 class="slavija-oblacic-title">Individualni plan</h5>
+                                <p class="slavija-oblacic-desc">Bez šablona — procenjujemo pokret i prilagođavamo terapiju tvom telu, sportu i trenutnom napretku.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="slavija-oblacic-card">
+                                <div class="slavija-oblacic-icon">
+                                    <i class="fas fa-briefcase-medical"></i>
+                                </div>
+                                <h5 class="slavija-oblacic-title">Siguran oporavak</h5>
+                                <p class="slavija-oblacic-desc">Postepen i kontrolisan povratak aktivnosti, uz praćenje reakcija tkiva da ne žurimo ni ne kočimo napredak.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                            <div class="slavija-oblacic-card">
+                                <div class="slavija-oblacic-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h5 class="slavija-oblacic-title">Prevencija povreda</h5>
+                                <p class="slavija-oblacic-desc">Ne rešavamo samo simptom, već jačamo stabilnost i otpornost da se isti problem ne ponovi.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+                            <div class="slavija-oblacic-card">
+                                <div class="slavija-oblacic-icon">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <h5 class="slavija-oblacic-title">Posvećen rad</h5>
+                                <p class="slavija-oblacic-desc">Direktan rad sa fizioterapeutom u mirnom prostoru u Novom Sadu, bez gužve i žurbe.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="why-practice-box wow fadeInUp" data-wow-delay="0.2s">
+                        <h4 class="mb-3" style="font-weight: 700; font-size: 1.15rem;">Kako izgleda rad u praksi</h4>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="why-step-item">
+                                    <div class="why-step-num">1</div>
+                                    <div>
+                                        <div style="font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--slavija-navy); font-size: 0.92rem;">Procena i razgovor</div>
+                                        <p class="text-secondary small mb-0">Sagledamo gde je problem, kako se krećeš i šta ti je glavni cilj.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="why-step-item">
+                                    <div class="why-step-num">2</div>
+                                    <div>
+                                        <div style="font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--slavija-navy); font-size: 0.92rem;">Ciljana terapija</div>
+                                        <p class="text-secondary small mb-0">Kombinujemo manuelni rad, terapiju i vežbe prilagođene tvom stanju.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="why-step-item">
+                                    <div class="why-step-num">3</div>
+                                    <div>
+                                        <div style="font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--slavija-navy); font-size: 0.92rem;">Povratak u ritam</div>
+                                        <p class="text-secondary small mb-0">Pripremamo te da budeš 100% spreman za trening, utakmicu ili svakodnevicu.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-center mt-4 wow fadeInUp" data-wow-delay="0.25s">
+                        <div class="hero-btn-wrap">
+                            <a href="#" class="btn btn-primary rounded-pill text-white py-3 px-5 btn-zakazi">Zakazi pregled</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Feature End -->
+
+
+        <!-- Oblacic za zakazivanje -->
+        <div id="zakaziModal" class="zakazi-overlay" aria-hidden="true">
+            <div class="zakazi-oblacic" role="dialog" aria-modal="true" aria-labelledby="zakaziNaslov">
+                <button type="button" class="zakazi-close" id="zatvoriZakazi" aria-label="Zatvori">&times;</button>
+                <div class="zakazi-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h4 id="zakaziNaslov" class="mb-1" style="font-weight: 700;">Zakazivanje termina</h4>
+                <p class="text-muted small mb-2">Pozovite nas ili pošaljite poruku:</p>
+                <a href="tel:+38134567890" class="zakazi-phone-link" id="brojTelefona">+381 34 567 890</a>
+                <div class="d-flex gap-2 justify-content-center">
+                    <a href="tel:+38134567890" class="btn btn-primary rounded-pill text-white px-4 py-2">
+                        <i class="fas fa-phone-alt me-2"></i>Pozovi
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2" id="kopirajBroj">
+                        <i class="far fa-copy me-1"></i>Kopiraj
+                    </button>
+                </div>
+                <small id="kopiranoPoruka" class="text-success d-block mt-2" style="opacity: 0; transition: opacity 0.2s;">Broj je kopiran!</small>
+            </div>
+        </div>
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/wow/wow.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+
+        <!-- Skripta za oblacic -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const modal = document.getElementById('zakaziModal');
+                const closeBtn = document.getElementById('zatvoriZakazi');
+                const copyBtn = document.getElementById('kopirajBroj');
+                const copyMsg = document.getElementById('kopiranoPoruka');
+                const phoneNumber = '+38134567890';
+
+                document.addEventListener('click', function (e) {
+                    const trigger = e.target.closest('.btn-zakazi');
+                    if (trigger) {
+                        e.preventDefault();
+                        modal.classList.add('active');
+                        modal.setAttribute('aria-hidden', 'false');
+                    }
+                });
+
+                function zatvoriModal() {
+                    modal.classList.remove('active');
+                    modal.setAttribute('aria-hidden', 'true');
+                }
+
+                closeBtn.addEventListener('click', zatvoriModal);
+
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        zatvoriModal();
+                    }
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        zatvoriModal();
+                    }
+                });
+
+                copyBtn.addEventListener('click', function () {
+                    navigator.clipboard.writeText(phoneNumber).then(function () {
+                        copyMsg.style.opacity = '1';
+                        setTimeout(function () {
+                            copyMsg.style.opacity = '0';
+                        }, 2000);
+                    });
+                });
+            });
+        </script>
+
+    </body>
+
+</html>
