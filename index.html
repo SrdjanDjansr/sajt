@@ -600,6 +600,24 @@
                 color: var(--slavija-teal-dark);
             }
 
+            /* ===== VRATI NA VRH DUGME ===== */
+            .btn-vrati-gore {
+                position: fixed !important;
+                right: 24px !important;
+                bottom: 24px !important;
+                z-index: 9990 !important;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease !important;
+            }
+            .btn-vrati-gore.show {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .btn-vrati-gore:hover {
+                transform: translateY(-3px);
+            }
+
             /* ===== TELEFONI ===== */
             @media (max-width: 991.98px) {
                 .navbar .navbar-collapse {
@@ -677,6 +695,10 @@
                     padding: 1.65rem 1rem;
                     border-radius: 22px;
                 }
+                .btn-vrati-gore {
+                    right: 16px !important;
+                    bottom: 16px !important;
+                }
             }
 
             @media (prefers-reduced-motion: reduce) {
@@ -695,7 +717,8 @@
                 .navbar .nav-link,
                 .zakazi-oblacic,
                 .clinic-photo-box img,
-                .gallery-card {
+                .gallery-card,
+                .btn-vrati-gore {
                     animation: none;
                     transition: none;
                 }
@@ -924,7 +947,7 @@
 
 
         <!-- Back to Top -->
-        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+        <a href="#vrh" class="btn btn-primary btn-lg-square back-to-top btn-vrati-gore" aria-label="Vrati se na vrh"><i class="fa fa-arrow-up"></i></a>
 
 
         <!-- JavaScript Libraries -->
@@ -938,7 +961,7 @@
         <!-- Template Javascript -->
         <script src="js/main.js"></script>
 
-        <!-- Skripta za oblacic -->
+        <!-- Skripta za oblacic i dugme vrati na vrh -->
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const modal = document.getElementById('zakaziModal');
@@ -983,6 +1006,29 @@
                         }, 2000);
                     });
                 });
+
+                const backToTopBtn = document.querySelector('.btn-vrati-gore');
+                if (backToTopBtn) {
+                    function proveriSkrol() {
+                        if (window.scrollY > 250 || document.documentElement.scrollTop > 250) {
+                            backToTopBtn.classList.add('show');
+                        } else {
+                            backToTopBtn.classList.remove('show');
+                        }
+                    }
+
+                    window.addEventListener('scroll', proveriSkrol, { passive: true });
+                    proveriSkrol();
+
+                    backToTopBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    });
+                }
             });
         </script>
 
