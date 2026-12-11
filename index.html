@@ -8,16 +8,17 @@
         <meta content="fizioterapija Novi Sad, sportski pregled Novi Sad, rehabilitacija posle povreda, Slavija Physio, Sajkaska 44, oporavak sportista" name="keywords">
         <meta content="Slavija Physio u Novom Sadu (Šajkaška 44) — fizioterapija, oporavak posle povreda, sportski pregled i terapije prilagođene tvom telu. Zakaži pregled." name="description">
         <meta content="index, follow" name="robots">
-        <link rel="canonical" href="https://srdjandjansr.github.io/sajt">
-<link rel="icon" type="image/png" href="img/Slavija%20Physio.png">
+        <link rel="canonical" href="https://tvoj-domen.rs/">
+        <link rel="icon" type="image/png" href="img/Slavija%20Physio.png">
+
         <!-- Open Graph (deljenje na WhatsApp, Viber, Instagram, Facebook) -->
         <meta property="og:type" content="website">
         <meta property="og:locale" content="sr_RS">
         <meta property="og:site_name" content="Slavija Physio">
         <meta property="og:title" content="Slavija Physio — Fizioterapija i sportski pregled, Novi Sad">
         <meta property="og:description" content="Profesionalni oporavak, funkcionalna procena i terapije prilagođene tvom telu. Šajkaška 44, Novi Sad.">
-        <meta property="og:url" content="https://srdjandjansr.github.io/sajt">
-        <meta property="og:image" content="https://srdjandjansr.github.io/sajt/img/Slavija%20Physio.png">
+        <meta property="og:url" content="https://tvoj-domen.rs/">
+        <meta property="og:image" content="https://tvoj-domen.rs/img/Slavija%20Physio.png">
 
         <!-- Google Web Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -655,15 +656,25 @@
 
             /* ===== TELEFONI ===== */
             @media (max-width: 991.98px) {
+                .navbar {
+                    backdrop-filter: none !important;
+                    -webkit-backdrop-filter: none !important;
+                    background: #ffffff !important;
+                }
                 .navbar .navbar-collapse {
                     margin-top: 12px;
                     padding: 12px;
                     border-radius: 18px;
                     background: #f8fbfd;
                     border: 1.5px solid rgba(21, 185, 217, 0.2);
+                    will-change: height, opacity;
+                }
+                .navbar .collapsing {
+                    transition: height 0.2s ease !important;
                 }
                 .navbar .nav-link {
                     padding: 0.65rem 1rem !important;
+                    transition: color 0.15s ease, background-color 0.15s ease !important;
                 }
             }
 
@@ -898,7 +909,9 @@
             <div class="container py-2">
                 <div class="gallery-section-shell">
                     <div class="section-title mb-4 wow fadeInUp" data-wow-delay="0.1s">
-                       
+                        <div class="sub-style">
+                            <h4 class="sub-title px-3 mb-0">Prostor i rad</h4>
+                        </div>
                         <h2 class="mb-2" style="color: #0b2a4a; font-weight: 700;">Pogledajte ordinaciju</h2>
                         <p class="mb-0">Dodatni kadrovi prostora, opreme ili terapija u toku.</p>
                     </div>
